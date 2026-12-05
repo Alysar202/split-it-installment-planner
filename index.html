@@ -1,0 +1,149 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Split It | Installment Planner</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Split It</h1>
+        <p>Plan purchases. Track payments. Stay in control.</p>
+    </header>
+
+    <main>
+        
+        <section id="dashboard">
+            <h2>Overview</h2>
+
+            <div class="summary-grid">
+
+                <div class="summary-card">
+                    <p>Total Purchases</p>
+                    <h3 id="total-purchases">SAR 0.00</h3>
+                </div>
+
+                <div class="summary-card">
+                    <p>Total Paid</p>
+                    <h3 id="total-paid">SAR 0.00</h3>
+                </div>
+
+                <div class="summary-card">
+                    <p>Remaining Balance</p>
+                    <h3 id="remaining-balance">SAR 0.00</h3>
+                </div>
+
+                <div class="summary-card">
+                    <p>Due This Month</p>
+                    <h3 id="due-this-month">SAR 0.00</h3>
+                </div>
+
+            </div>
+
+            <div class="payment-lists">
+
+                <div class="payment-list-card">
+                    <h3>Overdue Payments</h3>
+                    <ul id="overdue-list" class="payment-list"></ul>
+                </div>
+
+                <div class="payment-list-card">
+                    <h3>Upcoming Payments</h3>
+                    <ul id="upcoming-list" class="payment-list"></ul>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        
+        <section id="purchases">
+            <div class="section-header">
+                <div>
+                    <h2>My Purchases</h2>
+                    <p class="section-description">Keep track of your installment plans.</p>
+                </div>
+
+                <button id="add-purchase-btn">+ Add Purchase</button>
+            </div>
+
+
+            <!--PURCHASE FORM-->
+            <form id="purchase-form" class="purchase-form" hidden>
+
+                <h3 id="form-title">Add a New Purchase</h3>
+                <p id="form-note" class="form-note" hidden></p>
+
+                <div class="form-group">
+                    <label for="purchase-name">Purchase Name</label>
+                    <input type="text" id="purchase-name" placeholder="e.g. Laptop" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="purchase-price">Total Price (SAR)</label>
+                    <input type="number" id="purchase-price" min="0.01" step="0.01" placeholder="e.g. 3600" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="installment-count">Number of Installments</label>
+                    <input type="number" id="installment-count" min="1" step="1" placeholder="e.g. 4" required>
+                </div>
+
+                 <div class="form-group">
+                    <label for="purchase-date">Purchase Date</label>
+                    <input type="date" id="purchase-date" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="first-due-date">First Payment Due Date</label>
+                    <input type="date" id="first-due-date" required>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" id="save-purchase-btn">Save Purchase</button>
+                    <button type="button" id="cancel-form-btn" class="cancel-button">Cancel</button>
+                </div>
+
+            </form>
+
+
+            <!--PURCHASE LIST -->
+            <div id="purchase-list">
+
+                <div class="purchase-card">
+                    <div class="purchase-info">
+                        <h3>Laptop</h3>
+                        <p>Purchased on: December 1, 2026</p>
+                        <p>4 installments</p>
+                    </div>
+
+                    <div class="purchase-amount">
+                        <h3>SAR 3,600</h3>
+                        <p>SAR 900 per month</p>
+                    </div>
+
+                    <div class="purchase-progress">
+                        <div class="progress-label">
+                            <span>Payment progress</span>
+                            <span>1 of 4 paid</span>
+                        </div>
+
+                        <div class="progress-bar">
+                            <div class="progress-fill"></div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
